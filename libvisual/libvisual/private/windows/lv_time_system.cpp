@@ -34,8 +34,8 @@ namespace LV {
         LARGE_INTEGER perf_counter;
         QueryPerformanceCounter (&perf_counter);
 
-        return Time { perf_counter.QuadPart / counter_freq,
-                      ((perf_counter.QuadPart % counter_freq) * VISUAL_NSECS_PER_SEC) / counter_freq };
+        return Time { static_cast<long>( perf_counter.QuadPart / counter_freq ),
+                      static_cast<long>( ((perf_counter.QuadPart % counter_freq) * VISUAL_NSECS_PER_SEC) / counter_freq ) };
     }
 
   } // TimeSystem
