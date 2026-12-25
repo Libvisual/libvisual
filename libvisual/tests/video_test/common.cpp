@@ -1,5 +1,6 @@
 #include "common.hpp"
 #include <libvisual/libvisual.h>
+#include <bit>
 #include <filesystem>
 #include <fstream>
 #include <optional>
